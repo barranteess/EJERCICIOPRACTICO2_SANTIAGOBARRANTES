@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Usuario', ~{::main})}">
+<body>
+<main>
+    <h1 class="h3 mb-3" th:text="${usuarioForm.id == null} ? 'Nuevo usuario' : 'Editar usuario'">Usuario</h1>
+    <form th:action="@{/admin/usuarios/guardar}" th:object="${usuarioForm}" method="post" novalidate
+          class="card card-body shadow-sm">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="mb-3">
+            <label class="form-label" for="nombre">Nombre</label>
+            <input type="text" id="nombre" class="form-control" th:field="*{nombre}" th:errorclass="is-invalid"/>
+            <div class="invalid-feedback" th:errors="*{nombre}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="email">Correo</label>
+            <input type="email" id="email" class="form-control" th:field="*{email}" th:errorclass="is-invalid"/>
+            <div class="invalid-feedback" th:errors="*{email}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="password">
+                Contraseña
+                <small class="text-muted" th:if="${usuarioForm.id != null}">(déjela vacía para conservar la actual)</small>
+            </label>
+            <input type="password" id="password" class="form-control" th:field="*{password}"
+                   th:errorclass="is-invalid" autocomplete="new-password"/>
+            <div class="invalid-feedback" th:errors="*{password}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="rolId">Rol</label>
+            <select id="rolId" name="rolId" class="form-select">
+                <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.nombre}"
+                        th:selected="${usuarioForm.rolId != null and usuarioForm.rolId == r.id}"></option>
+            </select>
+            <div class="text-danger small" th:errors="*{rolId}"></div>
+        </div>
+        <div class="form-check mb-3">
+            <input type="checkbox" id="activo" class="form-check-input" th:field="*{activo}"/>
+            <label class="form-check-label" for="activo">Cuenta activa</label>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning">Guardar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/admin/usuarios}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout('Cartelera', ~{::main})}">
+<body>
+<main>
+    <h1 class="h3 mb-3">Cartelera</h1>
+
+    <form th:action="@{/cartelera}" method="get" class="card card-body mb-4 shadow-sm">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label" for="desde">Desde</label>
+                <input type="date" id="desde" name="desde" class="form-control" th:value="${desde}"/>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="hasta">Hasta</label>
+                <input type="date" id="hasta" name="hasta" class="form-control" th:value="${hasta}"/>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="genero">Género</label>
+                <select id="genero" name="genero" class="form-select">
+                    <option value="">Todos</option>
+                    <option th:each="g : ${generos}" th:value="${g}" th:text="${g}"
+                            th:selected="${g == genero}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="titulo">Título</label>
+                <input type="text" id="titulo" name="titulo" class="form-control"
+                       placeholder="Parte del título" th:value="${titulo}"/>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-warning flex-fill"><i class="fas fa-search"></i> Filtrar</button>
+                <a th:href="@{/cartelera}" class="btn btn-outline-secondary" title="Limpiar filtros">
+                    <i class="fas fa-times"></i></a>
+            </div>
+        </div>
+    </form>
+
+    <div th:if="${#lists.isEmpty(funciones)}" class="alert alert-info">
+        No hay funciones disponibles con esos criterios.
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4" th:each="f : ${funciones}">
+            <div class="card card-funcion h-100 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 card-title" th:text="${f.pelicula.titulo}">Título</h2>
+                    <p class="mb-2">
+                        <span class="badge bg-secondary" th:text="${f.pelicula.genero}">Género</span>
+                        <span class="badge bg-dark"><span th:text="${f.pelicula.duracionMin}"></span> min</span>
+                    </p>
+                    <p class="card-text small text-muted" th:text="${f.pelicula.sinopsis}">Sinopsis</p>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="fas fa-door-open"></i> <span th:text="${f.sala}"></span></li>
+                        <li><i class="fas fa-calendar"></i>
+                            <span th:text="${#temporals.format(f.fechaHora, 'dd/MM/yyyy HH:mm')}"></span></li>
+                        <li><i class="fas fa-ticket"></i>
+                            ₡<span th:text="${#numbers.formatDecimal(f.precio, 1, 'COMMA', 0, 'POINT')}"></span> por entrada</li>
+                        <li><i class="fas fa-chair"></i> Cupos: <strong th:text="${cupos[f.id]}">0</strong></li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-white">
+                    <form sec:authorize="hasRole('USUARIO')" th:action="@{/reservas/crear}" method="post"
+                          class="input-group">
+                        <input type="hidden" name="funcionId" th:value="${f.id}"/>
+                        <input type="number" name="cantidad" class="form-control" min="1"
+                               th:max="${cupos[f.id]}" value="1" required/>
+                        <button type="submit" class="btn btn-warning" th:disabled="${cupos[f.id] == 0}">
+                            <span th:text="${cupos[f.id] == 0} ? 'Agotada' : 'Reservar'">Reservar</span>
+                        </button>
+                    </form>
+                    <a sec:authorize="!isAuthenticated()" th:href="@{/login}" class="btn btn-outline-dark w-100">
+                        Inicie sesión para reservar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

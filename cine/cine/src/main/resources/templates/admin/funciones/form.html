@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Función', ~{::main})}">
+<body>
+<main>
+    <h1 class="h3 mb-3" th:text="${funcion.id == null} ? 'Nueva función' : 'Editar función'">Función</h1>
+    <form th:action="@{/admin/funciones/guardar}" th:object="${funcion}" method="post" novalidate
+          class="card card-body shadow-sm">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="mb-3">
+            <label class="form-label" for="pelicula">Película</label>
+            <select id="pelicula" name="pelicula.id" class="form-select" required>
+                <option value="">-- Seleccione --</option>
+                <option th:each="p : ${peliculas}" th:value="${p.id}"
+                        th:text="${p.titulo} + (${p.activa} ? '' : ' (inactiva)')"
+                        th:selected="${funcion.pelicula != null and funcion.pelicula.id == p.id}"></option>
+            </select>
+            <div class="text-danger small" th:errors="*{pelicula}"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="sala">Sala</label>
+                <input type="text" id="sala" class="form-control" th:field="*{sala}" th:errorclass="is-invalid"/>
+                <div class="invalid-feedback" th:errors="*{sala}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="fechaHora">Fecha y hora</label>
+                <input type="datetime-local" id="fechaHora" class="form-control" th:field="*{fechaHora}"
+                       th:errorclass="is-invalid"/>
+                <div class="invalid-feedback" th:errors="*{fechaHora}"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="precio">Precio (₡)</label>
+                <input type="number" step="0.01" min="0" id="precio" class="form-control" th:field="*{precio}"
+                       th:errorclass="is-invalid"/>
+                <div class="invalid-feedback" th:errors="*{precio}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="capacidad">Capacidad</label>
+                <input type="number" min="1" id="capacidad" class="form-control" th:field="*{capacidad}"
+                       th:errorclass="is-invalid"/>
+                <div class="invalid-feedback" th:errors="*{capacidad}"></div>
+            </div>
+        </div>
+        <div class="form-check mb-3">
+            <input type="checkbox" id="activa" class="form-check-input" th:field="*{activa}"/>
+            <label class="form-check-label" for="activa">Función activa</label>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning">Guardar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/admin/funciones}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

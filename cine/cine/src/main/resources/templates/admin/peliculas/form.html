@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Película', ~{::main})}">
+<body>
+<main>
+    <h1 class="h3 mb-3" th:text="${pelicula.id == null} ? 'Nueva película' : 'Editar película'">Película</h1>
+    <form th:action="@{/admin/peliculas/guardar}" th:object="${pelicula}" method="post" novalidate
+          class="card card-body shadow-sm">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="mb-3">
+            <label class="form-label" for="titulo">Título</label>
+            <input type="text" id="titulo" class="form-control" th:field="*{titulo}" th:errorclass="is-invalid"/>
+            <div class="invalid-feedback" th:errors="*{titulo}"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="genero">Género</label>
+                <input type="text" id="genero" class="form-control" th:field="*{genero}" th:errorclass="is-invalid"/>
+                <div class="invalid-feedback" th:errors="*{genero}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="duracionMin">Duración (minutos)</label>
+                <input type="number" id="duracionMin" class="form-control" th:field="*{duracionMin}"
+                       th:errorclass="is-invalid"/>
+                <div class="invalid-feedback" th:errors="*{duracionMin}"></div>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="sinopsis">Sinopsis</label>
+            <textarea id="sinopsis" rows="4" class="form-control" th:field="*{sinopsis}"
+                      th:errorclass="is-invalid"></textarea>
+            <div class="invalid-feedback" th:errors="*{sinopsis}"></div>
+        </div>
+        <div class="form-check mb-3">
+            <input type="checkbox" id="activa" class="form-check-input" th:field="*{activa}"/>
+            <label class="form-check-label" for="activa">Película activa</label>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning">Guardar</button>
+            <a class="btn btn-outline-secondary" th:href="@{/admin/peliculas}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Mis reservas', ~{::main})}">
+<body>
+<main>
+    <h1 class="h3 mb-3">Mis reservas</h1>
+
+    <div th:if="${#lists.isEmpty(reservas)}" class="alert alert-info">
+        Aún no tiene reservas. <a th:href="@{/cartelera}">Ver cartelera</a>
+    </div>
+
+    <div class="table-responsive" th:unless="${#lists.isEmpty(reservas)}">
+        <table class="table table-striped align-middle bg-white shadow-sm">
+            <thead class="table-dark">
+            <tr>
+                <th>Película</th><th>Sala</th><th>Función</th>
+                <th class="text-center">Entradas</th><th>Estado</th><th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${reservas}">
+                <td th:text="${r.funcion.pelicula.titulo}"></td>
+                <td th:text="${r.funcion.sala}"></td>
+                <td th:text="${#temporals.format(r.funcion.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+                <td class="text-center" th:text="${r.cantidad}"></td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${r.estado == 'CONFIRMADA'} ? 'bg-success' : 'bg-secondary'"
+                          th:text="${r.estado}"></span>
+                </td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-dark" th:href="@{/reservas/{id}(id=${r.id})}">Ver</a>
+                    <form th:if="${r.estado == 'CONFIRMADA' and r.funcion.fechaHora.isAfter(ahora)}"
+                          th:action="@{/reservas/{id}/cancelar(id=${r.id})}" method="post" class="d-inline"
+                          onsubmit="return confirm('¿Cancelar esta reserva?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

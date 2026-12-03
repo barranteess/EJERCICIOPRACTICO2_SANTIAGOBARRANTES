@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Contacto', ~{::main})}">
+<body>
+<main>
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h1 class="h3 mb-3">Contáctenos</h1>
+            <p class="text-muted">Escríbanos y le responderemos lo antes posible.</p>
+
+            <form th:action="@{/contacto}" th:object="${contactoForm}" method="post" novalidate>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="nombre">Nombre</label>
+                        <input type="text" id="nombre" class="form-control" th:field="*{nombre}"
+                               th:errorclass="is-invalid"/>
+                        <div class="invalid-feedback" th:errors="*{nombre}"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="correo">Correo</label>
+                        <input type="email" id="correo" class="form-control" th:field="*{correo}"
+                               th:errorclass="is-invalid"/>
+                        <div class="invalid-feedback" th:errors="*{correo}"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="asunto">Asunto</label>
+                    <input type="text" id="asunto" class="form-control" th:field="*{asunto}"
+                           th:errorclass="is-invalid"/>
+                    <div class="invalid-feedback" th:errors="*{asunto}"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" rows="5" class="form-control" th:field="*{mensaje}"
+                              th:errorclass="is-invalid"></textarea>
+                    <div class="invalid-feedback" th:errors="*{mensaje}"></div>
+                </div>
+                <button type="submit" class="btn btn-warning"><i class="fas fa-paper-plane"></i> Enviar</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

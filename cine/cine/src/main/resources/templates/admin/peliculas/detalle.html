@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Detalle de película', ~{::main})}">
+<body>
+<main>
+    <h1 class="h3 mb-3">Detalle de la película</h1>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Título</dt><dd class="col-sm-9" th:text="${pelicula.titulo}"></dd>
+                <dt class="col-sm-3">Género</dt><dd class="col-sm-9" th:text="${pelicula.genero}"></dd>
+                <dt class="col-sm-3">Duración</dt><dd class="col-sm-9"><span th:text="${pelicula.duracionMin}"></span> min</dd>
+                <dt class="col-sm-3">Sinopsis</dt><dd class="col-sm-9" th:text="${pelicula.sinopsis}"></dd>
+                <dt class="col-sm-3">Estado</dt><dd class="col-sm-9" th:text="${pelicula.activa} ? 'Activa' : 'Inactiva'"></dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-white d-flex gap-2">
+            <a class="btn btn-outline-dark" th:href="@{/admin/peliculas}">Volver</a>
+            <a class="btn btn-outline-primary" th:href="@{/admin/peliculas/{id}/editar(id=${pelicula.id})}">Editar</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

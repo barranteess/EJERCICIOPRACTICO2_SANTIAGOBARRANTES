@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Panel de administración', ~{::main})}">
+<body>
+<main>
+    <h1 class="h3 mb-4">Panel de administración</h1>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm h-100"><div class="card-body">
+                <i class="fas fa-film fa-2x text-warning mb-2"></i>
+                <h2 class="h5">Películas</h2>
+                <p class="display-6" th:text="${totalPeliculas}">0</p>
+                <a class="btn btn-dark" th:href="@{/admin/peliculas}">Gestionar</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm h-100"><div class="card-body">
+                <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                <h2 class="h5">Funciones</h2>
+                <p class="display-6" th:text="${totalFunciones}">0</p>
+                <a class="btn btn-dark" th:href="@{/admin/funciones}">Gestionar</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm h-100"><div class="card-body">
+                <i class="fas fa-users fa-2x text-warning mb-2"></i>
+                <h2 class="h5">Usuarios</h2>
+                <p class="display-6" th:text="${totalUsuarios}">0</p>
+                <a class="btn btn-dark" th:href="@{/admin/usuarios}">Gestionar</a>
+            </div></div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Funciones', ~{::main})}">
+<body>
+<main>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Funciones</h1>
+        <a class="btn btn-warning" th:href="@{/admin/funciones/nueva}"><i class="fas fa-plus"></i> Nueva función</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle bg-white shadow-sm">
+            <thead class="table-dark">
+            <tr><th>Película</th><th>Sala</th><th>Fecha y hora</th><th>Precio</th>
+                <th class="text-center">Capacidad</th><th>Estado</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="f : ${funciones}">
+                <td th:text="${f.pelicula.titulo}"></td>
+                <td th:text="${f.sala}"></td>
+                <td th:text="${#temporals.format(f.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+                <td>₡<span th:text="${#numbers.formatDecimal(f.precio, 1, 'COMMA', 0, 'POINT')}"></span></td>
+                <td class="text-center" th:text="${f.capacidad}"></td>
+                <td><span class="badge" th:classappend="${f.activa} ? 'bg-success' : 'bg-secondary'"
+                          th:text="${f.activa} ? 'Activa' : 'Inactiva'"></span></td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-dark" th:href="@{/admin/funciones/{id}(id=${f.id})}">Ver</a>
+                    <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/funciones/{id}/editar(id=${f.id})}">Editar</a>
+                    <form th:if="${f.activa}" th:action="@{/admin/funciones/{id}/desactivar(id=${f.id})}"
+                          method="post" class="d-inline"
+                          onsubmit="return confirm('¿Desactivar esta función?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Desactivar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

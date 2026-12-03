@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Detalle de reserva', ~{::main})}">
+<body>
+<main>
+    <h1 class="h3 mb-3">Detalle de la reserva</h1>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Película</dt>
+                <dd class="col-sm-9" th:text="${reserva.funcion.pelicula.titulo}"></dd>
+                <dt class="col-sm-3">Sala</dt>
+                <dd class="col-sm-9" th:text="${reserva.funcion.sala}"></dd>
+                <dt class="col-sm-3">Función</dt>
+                <dd class="col-sm-9" th:text="${#temporals.format(reserva.funcion.fechaHora, 'dd/MM/yyyy HH:mm')}"></dd>
+                <dt class="col-sm-3">Entradas</dt>
+                <dd class="col-sm-9" th:text="${reserva.cantidad}"></dd>
+                <dt class="col-sm-3">Estado</dt>
+                <dd class="col-sm-9" th:text="${reserva.estado}"></dd>
+                <dt class="col-sm-3">Creada el</dt>
+                <dd class="col-sm-9" th:text="${#temporals.format(reserva.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-white d-flex gap-2">
+            <a class="btn btn-outline-dark" th:href="@{/reservas}">Volver</a>
+            <form th:if="${reserva.estado == 'CONFIRMADA' and reserva.funcion.fechaHora.isAfter(ahora)}"
+                  th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}" method="post"
+                  onsubmit="return confirm('¿Cancelar esta reserva?');">
+                <button type="submit" class="btn btn-danger">Cancelar reserva</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

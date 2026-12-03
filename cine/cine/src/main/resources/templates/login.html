@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Iniciar sesión', ~{::main})}">
+<body>
+<main>
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white text-center">
+                    <h1 class="h4 mb-0">Iniciar sesión</h1>
+                </div>
+                <div class="card-body">
+                    <div th:if="${param.error}" class="alert alert-danger">
+                        Credenciales incorrectas o cuenta desactivada.
+                    </div>
+                    <div th:if="${param.logout}" class="alert alert-info">Sesión cerrada correctamente.</div>
+
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Correo</label>
+                            <input type="email" class="form-control" id="username" name="username" required autofocus/>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="password" name="password" required/>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Entrar</button>
+                    </form>
+                    <p class="text-center mt-3 mb-0">
+                        ¿No tiene cuenta? <a th:href="@{/registro}">Regístrese</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
